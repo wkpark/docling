@@ -1323,6 +1323,12 @@ class BaseLayoutOptions(BaseOptions):
             )
         ),
     ] = False
+    force_onnx: Annotated[
+        bool,
+        Field(
+            description="Force the use of ONNX engine even if GPU/PyTorch is available."
+        ),
+    ] = False
 
 
 class LayoutOptions(BaseLayoutOptions):

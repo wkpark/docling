@@ -123,6 +123,13 @@ DOCLING_LAYOUT_EGRET_XLARGE = LayoutModelConfig(
     model_path="",
 )
 
+DOCLING_LAYOUT_YOLO = LayoutModelConfig(
+    name="docling_layout_yolo",
+    repo_id="neuralshift/doc-layout-yolov8n",
+    revision="main",
+    model_path="weights/best.pt",
+)
+
 # Example for a hypothetical alternative model
 # ALTERNATIVE_LAYOUT = LayoutModelConfig(
 #     name="alternative_layout",
@@ -139,4 +146,5 @@ class LayoutModelType(str, Enum):
     DOCLING_LAYOUT_EGRET_MEDIUM = "docling_layout_egret_medium"
     DOCLING_LAYOUT_EGRET_LARGE = "docling_layout_egret_large"
     DOCLING_LAYOUT_EGRET_XLARGE = "docling_layout_egret_xlarge"
+    DOCLING_LAYOUT_YOLO = "docling_layout_yolo"
     # ALTERNATIVE_LAYOUT = "alternative_layout"
