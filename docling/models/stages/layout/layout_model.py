@@ -294,7 +294,8 @@ class YoloLayoutModel(BaseLayoutModel):
             except Exception as e:
                 _log.warning(f"Failed to export YOLO model to ONNX: {e}")
 
-        if artifacts_onnx_path.exists():
+        # Choose Engine: Prefer ONNX if forced or on CPU, otherwise Torch
+        if artifacts_onnx_path.exists() and (device == "cpu" or getattr(self.options, "force_onnx", False)):
             self.engine_type = "onnx"
             try:
                 import onnxruntime as ort
@@ -302,7 +303,7 @@ class YoloLayoutModel(BaseLayoutModel):
                 raise ImportError("onnxruntime required for .onnx models.")
 
             _log.info(f"Loading YOLO ONNX Engine: {artifacts_onnx_path}")
-            #providers = ort.get_available_providers()
+            # Use safe provider detection or fallback to hardcoded for speed
             providers = ["CUDAExecutionProvider", "CPUExecutionProvider"]
             self.session = ort.InferenceSession(str(artifacts_onnx_path), providers=providers)
             self.input_name = self.session.get_inputs()[0].name
